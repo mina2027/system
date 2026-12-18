@@ -1,0 +1,32 @@
+{
+  "name": "retail-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نظام إدارة متكامل لشركة تجزئة ملابس متعددة الفروع مع نقاط بيع تعمل دون اتصال",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n backend,web -c blue,green \"npm:dev:backend\" \"npm:dev:web\"",
+    "dev:backend": "npm run dev -w @erp/backend",
+    "dev:web": "npm run dev -w @erp/web",
+    "dev:pos": "npm run dev -w @erp/pos-desktop",
+    "build": "npm run build:backend && npm run build:web && npm run build:pos",
+    "build:backend": "npm run build -w @erp/backend",
+    "build:web": "npm run build -w @erp/web",
+    "build:pos": "npm run build -w @erp/pos-desktop",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @erp/domain && npm run test -w @erp/synchronization && npm run test -w @erp/backend",
+    "test:pos": "npm run test -w @erp/pos-desktop",
+    "seed": "npm run seed -w @erp/backend",
+    "start:backend": "npm run start -w @erp/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

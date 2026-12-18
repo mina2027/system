@@ -1,0 +1,89 @@
+# ---------------------------------------------------------------------------
+# نشر نظام إدارة التجزئة:
+#   - mongo:   قاعدة MongoDB 7 كمجموعة نسخ من عقدة واحدة (مطلوبة للمعاملات)
+#   - backend: الخادم الخلفي + العمال الخلفيون والموزّعات داخل العملية نفسها
+#              (لا توجد حاوية عامل منفصلة، ولا أمر worker منفصل)
+#   - web:     واجهة الويب (Nginx يقدم ملفات Vite ويوكّل /api و /health للخادم)
+#
+# التشغيل من جذر المستودع:
+#   cp .env.example .env    ثم عدّل الأسرار الإلزامية
+#   docker compose --env-file .env -f infrastructure/docker/docker-compose.yml up -d --build
+# ---------------------------------------------------------------------------
+name: retail-erp
+
+services:
+  mongo:
+    image: mongo:7.0
+    # مجموعة نسخ بعقدة واحدة: المعاملات متعددة المستندات في MongoDB تتطلب replSet
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    # لا يُنشر المنفذ 27017 على المضيف إطلاقاً؛ الوصول داخلي فقط عبر شبكة erp
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { rs.status().ok } catch (e) {
+            try { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'mongo:27017'}]}).ok }
+            catch (err) { 0 }
+          }
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - erp
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    env_file:
+      - ../../.env
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      # نربط الخادم بحاوية mongo الداخلية بدلاً من localhost في ملف .env
+      MONGODB_URI: mongodb://mongo:27017/retail_erp?replicaSet=rs0
+      FILE_MONGODB_URI: mongodb://mongo:27017/erp_file_storage?replicaSet=rs0
+      BACKUP_DIR: /app/backups
+      TRUST_PROXY: "true"
+      # الأصل العام لواجهة الويب خلف Nginx (يُستخدم في CORS)
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:8080}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - backend-backups:/app/backups
+    # المنفذ غير منشور على المضيف؛ الوصول للواجهة عبر web فقط.
+    # إن احتجت اتصالاً مباشراً مؤقتاً للتشخيص أضف: ports: ["127.0.0.1:4000:4000"]
+    expose:
+      - "4000"
+    restart: unless-stopped
+    networks:
+      - erp
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/web.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+    networks:
+      - erp
+
+volumes:
+  mongo-data:
+  backend-backups:
+
+networks:
+  erp:
+    driver: bridge

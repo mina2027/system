@@ -1,0 +1,738 @@
+@import '@erp/ui/styles.css';
+
+/* ==========================================================================
+   هيكل التطبيق — الشريط الجانبي والشريط العلوي
+   ========================================================================== */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--erp-bg);
+  color: var(--erp-text);
+  font-family: var(--erp-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 100% -10%, rgba(15, 95, 86, 0.07), transparent 60%),
+    var(--erp-bg);
+}
+
+.app-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0c3f39 0%, #0a322e 60%, #092925 100%);
+  color: #e9f3f0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+  box-shadow: -8px 0 30px rgba(9, 41, 37, 0.18);
+}
+
+.app-brand {
+  padding: 22px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-brand__mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d9a441, #a96b12);
+  color: #1f1402;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 6px 18px rgba(169, 107, 18, 0.35);
+  flex-shrink: 0;
+}
+
+.app-brand__title {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.app-brand__subtitle {
+  font-size: 11.5px;
+  color: rgba(233, 243, 240, 0.62);
+  margin-top: 2px;
+}
+
+.app-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.app-nav__group-label {
+  padding: 14px 12px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(233, 243, 240, 0.42);
+  letter-spacing: 0.2px;
+}
+
+.app-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(233, 243, 240, 0.82);
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+.app-nav__link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.app-nav__link--active {
+  background: linear-gradient(90deg, rgba(217, 164, 65, 0.22), rgba(217, 164, 65, 0.08));
+  color: #ffd98a;
+}
+
+.app-nav__link--active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -10px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 4px;
+  background: #d9a441;
+}
+
+.app-nav__icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.app-sidebar__footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  color: rgba(233, 243, 240, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 26px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--erp-border);
+}
+
+.app-topbar__start,
+.app-topbar__end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-topbar__menu-btn {
+  display: none;
+}
+
+.app-branch-select {
+  min-width: 190px;
+}
+
+.app-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+}
+
+.app-user-chip__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--erp-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.app-user-chip__name {
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-user-chip__role {
+  font-size: 11px;
+  color: var(--erp-muted);
+  line-height: 1.25;
+}
+
+.app-content {
+  flex: 1;
+  padding: 24px 26px 48px;
+  max-width: 1560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.app-mobile-overlay {
+  display: none;
+}
+
+/* ==========================================================================
+   شاشة الدخول
+   ========================================================================== */
+
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background: var(--erp-bg);
+}
+
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #eef7f5;
+  background:
+    radial-gradient(600px 360px at 15% 10%, rgba(217, 164, 65, 0.28), transparent 60%),
+    linear-gradient(155deg, #0d4a43 0%, #0a3631 48%, #082824 100%);
+}
+
+.login-hero::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -140px;
+  bottom: -160px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  border: 60px solid rgba(255, 255, 255, 0.04);
+}
+
+.login-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.login-hero__body h1 {
+  font-size: 40px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.login-hero__body p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: rgba(238, 247, 245, 0.78);
+  max-width: 520px;
+  margin: 0;
+}
+
+.login-hero__points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 34px;
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-hero__point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-hero__foot {
+  font-size: 12px;
+  color: rgba(238, 247, 245, 0.55);
+  position: relative;
+  z-index: 1;
+}
+
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px 28px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: var(--erp-radius-lg);
+  box-shadow: var(--erp-shadow);
+  padding: 34px 32px 30px;
+}
+
+.login-card__title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.login-card__subtitle {
+  color: var(--erp-muted);
+  margin: 0 0 24px;
+  font-size: 13.5px;
+}
+
+.login-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-card__error {
+  background: var(--erp-danger-soft);
+  color: var(--erp-danger);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-card__hint {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--erp-muted);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   أدوات مساعدة للصفحات
+   ========================================================================== */
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.toolbar .erp-search {
+  min-width: 240px;
+}
+
+.form-error {
+  background: var(--erp-danger-soft);
+  color: var(--erp-danger);
+  border: 1px solid rgba(180, 35, 24, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-success {
+  background: var(--erp-success-soft);
+  color: var(--erp-success);
+  border: 1px solid rgba(23, 114, 69, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.center-box {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  gap: 12px;
+  color: var(--erp-muted);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+}
+
+.detail-grid .erp-kv {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--erp-border);
+}
+
+.erp-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.erp-kv__label {
+  color: var(--erp-muted);
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+
+.erp-kv__value {
+  font-weight: 600;
+  text-align: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.line-items-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line-item-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 96px 120px 120px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--erp-border);
+  border-radius: 10px;
+  background: var(--erp-surface-2);
+}
+
+.line-item-row--return {
+  grid-template-columns: minmax(0, 2fr) 90px 90px minmax(0, 1fr) auto;
+}
+
+.totals-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+  margin-inline-start: auto;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--erp-surface-2);
+  border: 1px solid var(--erp-border);
+}
+
+.totals-panel__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13.5px;
+}
+
+.totals-panel__row--grand {
+  border-top: 1px solid var(--erp-border-strong);
+  padding-top: 8px;
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--erp-primary-strong);
+}
+
+.storefront {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pick-card {
+  border: 1px solid var(--erp-border);
+  background: var(--erp-surface);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  font-family: inherit;
+  color: inherit;
+}
+
+.pick-card:hover:not(:disabled) {
+  border-color: var(--erp-primary);
+  box-shadow: var(--erp-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.pick-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pick-card__title {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.pick-card__meta {
+  font-size: 11.5px;
+  color: var(--erp-muted);
+}
+
+.pick-card__price {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--erp-primary-strong);
+}
+
+.upload-dropzone {
+  border: 2px dashed var(--erp-border-strong);
+  border-radius: 14px;
+  padding: 26px 18px;
+  text-align: center;
+  color: var(--erp-muted);
+  background: var(--erp-surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone--active {
+  border-color: var(--erp-primary);
+  background: var(--erp-primary-soft);
+  color: var(--erp-primary-strong);
+}
+
+.upload-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--erp-surface-3);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.upload-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--erp-primary), var(--erp-gold));
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.json-view {
+  background: #0e2421;
+  color: #d9efe9;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+  overflow: auto;
+  max-height: 320px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.permission-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--erp-border);
+  border-radius: 10px;
+  background: var(--erp-surface-2);
+}
+
+.erp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.erp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.erp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .erp-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .erp-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .app-sidebar {
+    position: fixed;
+    inset-inline-start: 0;
+    transform: translateX(105%);
+    transition: transform 0.2s ease;
+  }
+  [dir='rtl'] .app-sidebar {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    transform: translateX(105%);
+  }
+  .app-sidebar--open {
+    transform: translateX(0) !important;
+  }
+  .app-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 23, 0.45);
+    z-index: 25;
+  }
+  .app-topbar__menu-btn {
+    display: inline-flex;
+  }
+  .app-content {
+    padding: 18px 14px 40px;
+  }
+  .app-topbar {
+    padding: 0 14px;
+  }
+  .login-screen {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    display: none;
+  }
+  .erp-grid-2,
+  .erp-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .line-item-row,
+  .line-item-row--return {
+    grid-template-columns: 1fr 1fr;
+  }
+  .app-user-chip__name,
+  .app-user-chip__role {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .erp-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

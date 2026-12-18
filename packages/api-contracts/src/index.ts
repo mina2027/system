@@ -1,0 +1,96 @@
+/** مسارات واجهة البرمجة المركزية. جميع التطبيقات تستخدم هذه الثوابت. */
+
+export const API = {
+  auth: {
+    login: '/auth/login',
+    refresh: '/auth/refresh',
+    logout: '/auth/logout',
+    me: '/auth/me',
+    changePassword: '/auth/change-password',
+    mfaSetup: '/auth/mfa/setup',
+    mfaEnable: '/auth/mfa/enable',
+    mfaDisable: '/auth/mfa/disable',
+    sessions: '/auth/sessions',
+    loginHistory: '/auth/login-history',
+  },
+  dashboard: '/dashboard/summary',
+  settings: {
+    company: '/settings/company',
+    branches: '/branches',
+    fiscalYears: '/settings/fiscal-years',
+    periods: '/settings/periods',
+    accounts: '/accounting/accounts',
+  },
+  users: '/users',
+  roles: '/roles',
+  audit: '/audit',
+  catalog: {
+    products: '/products',
+    categories: '/categories',
+    brands: '/brands',
+    seasons: '/seasons',
+    collections: '/collections',
+  },
+  pricing: {
+    requests: '/pricing/requests',
+    history: '/pricing/history',
+  },
+  inventory: {
+    balances: '/inventory/balances',
+    movements: '/inventory/movements',
+    adjustments: '/inventory/adjustments',
+    transfers: '/inventory/transfers',
+    counts: '/inventory/counts',
+    holds: '/inventory/holds',
+  },
+  allocations: {
+    grants: '/allocations',
+    issue: '/allocations/issue',
+    devices: '/devices',
+  },
+  sales: {
+    invoices: '/sales/invoices',
+    returns: '/sales/returns',
+  },
+  purchases: {
+    orders: '/purchases/orders',
+    receipts: '/purchases/receipts',
+    invoices: '/purchases/invoices',
+    payments: '/purchases/payments',
+  },
+  suppliers: '/suppliers',
+  customers: '/customers',
+  accounting: {
+    accounts: '/accounting/accounts',
+    journal: '/accounting/journal',
+    trialBalance: '/accounting/trial-balance',
+    incomeStatement: '/accounting/income-statement',
+    balanceSheet: '/accounting/balance-sheet',
+    cashFlow: '/accounting/cash-flow',
+    vouchers: '/accounting/vouchers',
+    periods: '/accounting/periods',
+  },
+  cash: {
+    shifts: '/cash/shifts',
+    registers: '/cash/registers',
+  },
+  employees: '/employees',
+  departments: '/departments',
+  payroll: '/payroll',
+  reports: '/reports',
+  files: {
+    uploads: '/files/uploads',
+    list: '/files',
+  },
+  devices: '/devices',
+  sync: {
+    enroll: '/sync/enroll',
+    bootstrap: '/sync/bootstrap',
+    events: '/sync/events',
+    allocationsAck: '/sync/allocations/ack',
+    state: '/sync/state',
+    conflicts: '/sync/conflicts',
+  },
+} as const;
+
+export const DEFAULT_PAGE_SIZE = 25;

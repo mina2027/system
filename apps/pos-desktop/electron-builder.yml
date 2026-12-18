@@ -1,0 +1,19 @@
+appId: com.retailerp.pos
+productName: نقطة البيع
+electronVersion: 33.4.11
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - '**/node_modules/better-sqlite3-multiple-ciphers/**'
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  artifactName: POS-Desktop-Setup-${version}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  language: '1065'
